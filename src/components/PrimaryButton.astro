@@ -1,0 +1,46 @@
+---
+const { href, text } = Astro.props;
+---
+
+<a href={href} class="primary-button w-inline-block">
+	<div class="button-arrow-wrapper">
+		<div class="button-arrow-bg white-bg"></div>
+		<div class="button-arrow-embed w-embed">
+			<svg width="13" height="13" viewbox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path
+					d="M10.2298 4.29312L1.62319 12.8997L0.208984 11.4855L8.81557 2.87891H1.2298V0.878906H12.2298V11.8789H10.2298V4.29312Z"
+					fill="currentColor"></path>
+			</svg>
+		</div>
+	</div>
+	<div class="button-text">{text}</div>
+</a>
+
+<style>
+	/* No rule anywhere in theme.css ever sets .button-arrow-embed's opacity back to
+	   1, and there's no data-w-id IX2 binding on the button in the source HTML
+	   either — this hover animation was never actually exported, despite the
+	   markup (an 8px dot + a permanently-opacity:0 arrow icon inside a 30px
+	   circular wrapper) clearly being built for a "dot expands, arrow reveals"
+	   hover effect. Implemented here based on that structure, scoped to this
+	   component rather than editing the vendor stylesheet. */
+	.button-arrow-wrapper {
+		overflow: hidden;
+	}
+
+	.button-arrow-bg {
+		transition: transform 300ms ease;
+	}
+
+	.primary-button:hover .button-arrow-bg {
+		transform: scale(3.75);
+	}
+
+	.button-arrow-embed {
+		transition: opacity 300ms ease;
+	}
+
+	.primary-button:hover .button-arrow-embed {
+		opacity: 1;
+	}
+</style>

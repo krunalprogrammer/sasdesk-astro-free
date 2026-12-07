@@ -1,0 +1,88 @@
+// NOTE: In the source, the Monthly and Yearly tab panels render byte-identical
+// plan data despite the Yearly tab trigger showing a "Save 30%" badge — no
+// actual discounted price was ever authored there. `yearlyPrice` below is a
+// straightforward 30%-off-and-rounded calculation from `price`, not sourced
+// from the original design — confirmed with the user rather than invented
+// unprompted. See CONVENTIONS.md content-fixes list.
+export const pricingPlans = [
+	{
+		name: 'Free',
+		price: '$0/ month',
+		yearlyPrice: '$0/ month',
+		badgeColorClass: 'blue',
+		points: [
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+		],
+	},
+	{
+		name: 'Starter',
+		price: '$39/ month',
+		yearlyPrice: '$27/ month',
+		badgeColorClass: 'green',
+		points: [
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+		],
+	},
+	{
+		name: 'Professional',
+		price: '$59/ month',
+		yearlyPrice: '$41/ month',
+		badgeColorClass: 'orange',
+		points: [
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+		],
+	},
+	{
+		name: 'Business',
+		price: '$99/ month',
+		yearlyPrice: '$69/ month',
+		badgeColorClass: 'pink',
+		points: [
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+			'Standard Performance',
+			'2 website',
+			'Unmetered bandwidth',
+			'100 GB storage',
+			'1 database',
+			'Premium Support',
+		],
+	},
+];

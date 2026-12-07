@@ -1,0 +1,114 @@
+---
+import { faqs } from '../data/faqs.js';
+import { siteConfig } from '../data/site-config.js';
+---
+
+<section class="faq-section">
+	<div id="FAQs" class="anchor-div"></div>
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="faq-container">
+			<div class="faq-heading-wrapper">
+				<h4 class="h2">Most common question asked by customers</h4>
+				<div class="faq-links-container">
+					<div class="h6">For sales related enquiry</div>
+					<div class="animated-links-wrapper">
+						<a href={`mailto:${siteConfig.contact.email}`} class="animated-link-block w-inline-block">
+							<img
+								src="/images/footer-email-icon.svg"
+								loading="lazy"
+								width="41.26829147338867"
+								height="36"
+								alt=""
+								class="link-icon"
+							/>
+							<div class="faq-link-text-wrapper">
+								<div class="body-small">{siteConfig.contact.email}</div>
+								<div class="link-animated-line-wrapper">
+									<div class="link-animated-line"></div>
+								</div>
+							</div>
+						</a>
+						<a href={`tel:${siteConfig.contact.phone}`} class="animated-link-block w-inline-block">
+							<img
+								src="/images/footer-phone-icon.svg"
+								loading="lazy"
+								width="41.53845977783203"
+								height="36"
+								alt=""
+								class="link-icon"
+							/>
+							<div class="faq-link-text-wrapper">
+								<div class="body-small">{siteConfig.contact.phone}</div>
+								<div class="link-animated-line-wrapper">
+									<div class="link-animated-line"></div>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="faq-blcoks-wrapper w-tabs">
+				<div class="faqs-wrapper w-tab-menu">
+					{
+						faqs.map((faq, index) => (
+							<a data-w-tab={faq.tab} class:list={['faq-block', 'w-inline-block', 'w-tab-link', { 'w--current': index === 0 }]}>
+								<div class="faq-block-title-wrapper">
+									<div class="faq-title">{faq.question}</div>
+									<div class="faq-arrow w-embed">
+										<svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M12.0007 13.1724L16.9505 8.22266L18.3647 9.63687L12.0007 16.0009L5.63672 9.63687L7.05094 8.22266L12.0007 13.1724Z"
+												fill="currentColor"></path>
+										</svg>
+									</div>
+								</div>
+								<div class="faq-para-wrapper">
+									<div class="_20px-spacing" />
+									<p class="body-small" set:html={faq.answer} />
+								</div>
+								<div class="_35px-spacing" />
+							</a>
+						))
+					}
+				</div>
+				<div class="hide-element w-tab-content">
+					{
+						faqs.map((faq, index) => (
+							<div data-w-tab={faq.tab} class:list={['w-tab-pane', { 'w--tab-active': index === 0 }]} />
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq-para-wrapper {
+		max-height: 0;
+		opacity: 0;
+		overflow: hidden;
+		transition:
+			max-height 300ms ease,
+			opacity 300ms ease;
+	}
+
+	.faq-block.w--current .faq-para-wrapper {
+		max-height: 500px;
+		opacity: 1;
+	}
+</style>
+
+<script>
+	// Tab-toggle behavior — shared with Benefits.astro/Pricing.astro via
+	// src/scripts/tabs.js. See that file to change how tab switching works
+	// everywhere at once, rather than editing it here.
+	import { initTabs } from '../scripts/tabs.js';
+
+	initTabs('.faq-blcoks-wrapper', {
+		triggerSelector: '.faq-block',
+		paneSelector: '.w-tab-pane',
+		activeTriggerClass: 'w--current',
+		activePaneClass: 'w--tab-active',
+	});
+</script>

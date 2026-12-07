@@ -1,0 +1,79 @@
+---
+import { clientLogoRows } from '../data/client-logos.js';
+
+const REPEAT_COUNT = 4;
+---
+
+<section class="client-section">
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="client-container">
+			<h5 class="h2 white-font-color">Trusted by 2000+ Clients Worldwide</h5>
+			<div class="client-logos-rows-wrapper">
+				{
+					clientLogoRows.map((row) => (
+						<div class={row.rowClass}>
+							{Array.from({ length: REPEAT_COUNT }).map(() => (
+								<div class="client-logos-wrapper">
+									{row.logos.map((logo) => (
+										<div class="client-logo-wrapper">
+											<img
+												src={logo.src}
+												loading="lazy"
+												width={logo.width}
+												height={logo.height}
+												alt="Client company logo"
+												class={logo.className}
+											/>
+										</div>
+									))}
+								</div>
+							))}
+						</div>
+					))
+				}
+				<div class="gradient-right"></div>
+				<div class="gradient-left"></div>
+			</div>
+			<a href="/signup" class="secondary-button white w-inline-block">
+				<div class="button-arrow-wrapper">
+					<div class="button-arrow-bg white-bg"></div>
+					<div class="button-arrow-embed w-embed">
+						<svg width="13" height="13" viewbox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M10.2298 4.29312L1.62319 12.8997L0.208984 11.4855L8.81557 2.87891H1.2298V0.878906H12.2298V11.8789H10.2298V4.29312Z"
+								fill="currentColor"></path>
+						</svg>
+					</div>
+				</div>
+				<div class="button-text">Start 14-day free trial</div>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.client-logos-1st-row,
+	.client-logos-2nd-row {
+		animation: client-logos-scroll 30s linear infinite;
+	}
+
+	.client-logos-2nd-row {
+		animation-direction: reverse;
+	}
+
+	@keyframes client-logos-scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.client-logos-1st-row,
+		.client-logos-2nd-row {
+			animation: none;
+		}
+	}
+</style>

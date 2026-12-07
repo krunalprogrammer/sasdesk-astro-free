@@ -1,0 +1,45 @@
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Same "dot expands, arrow reveals" hover animation as PrimaryButton.astro,
+   for every .secondary-button variant that has the button-arrow-wrapper
+   markup (UseCases.astro, ClientLogos.astro, Integrations.astro — none of
+   them routed through a shared component, so Astro's per-component scoped
+   styles can't reach them; this lives in the global stylesheet instead of
+   being duplicated across files).
+
+   Bare .secondary-button selector, deliberately not narrowed to a specific
+   modifier: .without-hover-effect (Integrations.astro) only overrides the
+   OUTER background/text-color swap in theme.css
+   (.secondary-button.without-hover-effect:hover reverts that specific
+   property pair) — it says nothing about the inner arrow-reveal animation,
+   which is a separate layer. Pricing.astro's "Signup Now" buttons use plain
+   .secondary-button.equal-padding with no button-arrow-wrapper markup at
+   all, so a bare selector still can't match anything there — safe either
+   way. */
+.secondary-button .button-arrow-bg {
+	transition: transform 300ms ease;
+}
+
+.secondary-button:hover .button-arrow-bg {
+	transform: scale(3.75);
+}
+
+.secondary-button .button-arrow-embed {
+	transition: opacity 300ms ease;
+}
+
+.secondary-button:hover .button-arrow-embed {
+	opacity: 1;
+}
+
+.secondary-button .button-arrow-wrapper {
+	overflow: hidden;
+}

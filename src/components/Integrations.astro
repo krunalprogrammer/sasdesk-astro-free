@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import integrationsLogos from '../assets/images/Integrations-Logos.png';
+---
+
+<section class="integration-section">
+	<div id="Integrations" class="anchor-div"></div>
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="integration-container">
+			<div class="integration-image-wrapper">
+				<Image
+					src={integrationsLogos}
+					loading="lazy"
+					width={600}
+					height={537}
+					alt="Grid of logos for third-party apps that integrate with Saasdesk"
+					layout="constrained"
+					fit="contain"
+					class="integration-image"
+				/>
+				<div class="integration-image-text-wrapper">
+					<div class="integration-number-text"><span class="integration-number">100</span>+</div>
+					<div class="integration-imahe-check">Tool Integrations</div>
+				</div>
+			</div>
+			<div class="integration-text-wrapper">
+				<div class="integration-heading-wrapper">
+					<div class="upper-heading">INTEGRATION</div>
+					<h3 class="h2">Scale your team up-and-down<br /></h3>
+				</div>
+				<p class="body-large">
+					Solutions for <span class="heading-font-color">startups and SMBs</span>, helping them establish efficient
+					<span class="heading-font-color">HR operations</span>, manage the growing teams.
+				</p>
+				<a href="/signup" class="secondary-button without-hover-effect w-inline-block">
+					<div class="button-arrow-wrapper white">
+						<div class="button-arrow-bg dark-bg"></div>
+						<div class="button-arrow-embed w-embed">
+							<svg width="13" height="13" viewbox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M10.2298 4.29312L1.62319 12.8997L0.208984 11.4855L8.81557 2.87891H1.2298V0.878906H12.2298V11.8789H10.2298V4.29312Z"
+									fill="currentColor"></path>
+							</svg>
+						</div>
+					</div>
+					<div class="button-text">Start 14-day free trial</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import checkmarkIcon from '../assets/images/checkmark.svg';
+---
+
+<Layout title="Signup to Saasdesk" description="All-in-one Payroll and HR System for small team">
+	<section class="login-section">
+		<div class="w-layout-blockcontainer main-container w-container">
+			<div class="login-container">
+				<div class="login-text-wrapper">
+					<h1 class="display-h1">
+						All-in-one <span class="yellow-highlighted-text">Payroll</span> and <span class="pink-highlighted-text"
+							>HR</span
+						> System for small team
+					</h1>
+					<div class="form-points-wrapper">
+						<div class="point-wrappper">
+							<img src={checkmarkIcon.src} loading="lazy" alt="check mark" class="check-icon bigger" />
+							<div class="point-text">*No Credit Card Required</div>
+						</div>
+						<div class="point-wrappper">
+							<img src={checkmarkIcon.src} loading="lazy" alt="check mark" class="check-icon bigger" />
+							<div class="point-text">30-day Free Trial</div>
+						</div>
+						<div class="point-wrappper">
+							<img src={checkmarkIcon.src} loading="lazy" alt="check mark" class="check-icon bigger" />
+							<div class="point-text">Cancel Anytime</div>
+						</div>
+					</div>
+				</div>
+				<div class="utility-form-wrapper w-form">
+					<form name="wf-form-Signup-Form" class="utility-form">
+						<div class="utility-form-title">
+							<h2 class="h3">Signup to Saasdesk</h2>
+						</div>
+						<input class="input-field w-input" maxlength="256" name="name" placeholder="Name" type="text" id="name" />
+						<input
+							class="input-field w-input"
+							maxlength="256"
+							name="Work-Email"
+							placeholder="Work Email"
+							type="email"
+							id="work-email"
+							required
+						/>
+						<input
+							class="input-field w-input"
+							maxlength="256"
+							name="Password"
+							placeholder="Password"
+							type="password"
+							id="password"
+							required
+						/>
+						<input
+							class="input-field w-input"
+							maxlength="256"
+							name="Confirm-Password"
+							placeholder="Confirm Password"
+							type="password"
+							id="confirm-password"
+							required
+						/>
+						<input type="submit" class="submit-button w-button" value="Signup" />
+						<div class="utility-form-link-wrapper">
+							<div>Already have an account? <a href="/login" class="utility-form-link">Login</a></div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+	<Footer />
+</Layout>

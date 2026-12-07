@@ -1,0 +1,265 @@
+---
+import { reviews } from '../data/reviews.js';
+---
+
+<section class="reviews-section">
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="reviews-container">
+			<div class="reviews-heading-row">
+				<div class="reviews-heading">
+					<h3 class="section-title-h2 white-font-color">What Client Say</h3>
+				</div>
+				<div class="slider-arrows-wrapper">
+					<div class="slider-arrow left">
+						<div class="slider-arrow-wrapper fliped">
+							<div class="arrow-line"></div>
+							<div class="arrow-embed w-embed">
+								<svg width="11" height="18" viewbox="0 0 11 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path
+										d="M1.67774 2.27539L8.74243 9.344L1.67383 16.4087"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="square"></path>
+								</svg>
+							</div>
+						</div>
+					</div>
+					<div class="slider-arrow right">
+						<div class="slider-arrow-wrapper">
+							<div class="arrow-line"></div>
+							<div class="arrow-embed w-embed">
+								<svg width="11" height="18" viewbox="0 0 11 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path
+										d="M1.67774 2.27539L8.74243 9.344L1.67383 16.4087"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="square"></path>
+									</svg>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="review-slider swiper">
+				<div class="review-slider-mask swiper-wrapper">
+					{
+						reviews.map((review) => (
+							<div class:list={['review-slide', 'swiper-slide', review.colorClass]}>
+								<div class="review-slide-content-wrapper">
+									<div class="review-slide-image-wrapper">
+										<img src={review.image.src} loading="lazy" alt="Client Image" class="review-slide-image" />
+									</div>
+									<div class="review-slide-text-wrapper">
+										<div class="client-testimonial-title">
+											<div class="h4">{review.stat}</div>
+											<div class="h6">{review.statLabel}</div>
+										</div>
+										<div class="body-medium">"{review.quote}"</div>
+										<div class="client-info-wrapper">
+											<div class="body-small heading-font-color">{review.name}</div>
+											<div>{review.title}</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* .review-slide's margin-right: 85px (from the original exported CSS) was sized for
+	   the original native side-by-side slider. Swiper handles slide gaps itself via
+	   the spaceBetween option, so this leftover margin just throws off Swiper's
+	   own width/offset math. Neutralize it here rather than editing the vendor
+	   stylesheet. */
+	.review-slider .swiper-slide {
+		margin-right: 0;
+	}
+
+	/* .review-slider-mask's max-width: 600px (from the original exported CSS) was sized
+	   for a single full-width card in the original native slider. Showing multiple
+	   cards at once needs the wrapper to use the section's actual available width
+	   instead. */
+	.review-slider-mask {
+		max-width: 100%;
+	}
+
+	/* .review-slide-content-wrapper's align-items: stretch (from the original exported CSS)
+	   stretches the image column to match the height of the text column, which
+	   vertically centers/distorts the author photo instead of keeping it pinned to
+	   the top of the card next to the quote. */
+	.review-slide-content-wrapper {
+		align-items: flex-start;
+	}
+
+	/* Mobile card stacks image above text (flex-direction: column, set in
+	   the original exported CSS's own max-width: 767px rule), but every wrapper below
+	   still inherits its desktop align-items: flex-start / justify-content:
+	   flex-start, so image, stat, quote, and name/title all sit pinned to the
+	   left edge instead of centered under each other. Centering each one here. */
+	@media screen and (max-width: 767px) {
+		.review-slide-content-wrapper {
+			align-items: center;
+		}
+
+		.review-slide-text-wrapper {
+			align-items: center;
+			text-align: center;
+		}
+
+		.client-testimonial-title {
+			justify-content: center;
+		}
+
+		.client-info-wrapper {
+			align-items: center;
+		}
+	}
+
+	/* .reviews-heading-row's flex row (title left, arrows right, see above)
+	   is fine on desktop but crams "What Client Say" against the arrow
+	   buttons on narrow screens. Stack title above arrows, both centered,
+	   so the section reads title -> arrows -> card on mobile. */
+	@media screen and (max-width: 479px) {
+		.reviews-heading-row {
+			flex-direction: column;
+			justify-content: center;
+			gap: 24px;
+		}
+	}
+
+	/* The original .slider-arrow positioning (position: absolute; inset: -150px 0%
+	   auto auto, inherited from the .w-slider-arrow-left/-right base classes) was
+	   the original export's own mechanism for floating the arrows above the slider, anchored to
+	   .main-container. It's fragile outside the original export's exact DOM shape and
+	   was landing the arrows disconnected from the heading/cards. Replaced with a
+	   plain flex row placing the arrows directly beside the "What Client Say"
+	   heading instead — matches the reference design and doesn't depend on
+	   ancestor-chain positioning quirks. The w-slider-arrow-left/-right classes
+	   (which supplied that absolute positioning) were dropped from the markup. */
+	.reviews-heading-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+	}
+
+	/* Widened from the original 16px: .slider-arrow grows 50px → 70px on hover
+	   (see the script below). In normal flex flow that extends the box's right
+	   edge only (left edge stays fixed), so it's specifically the .left arrow's
+	   growth that eats into this gap, toward the .right arrow — up to 20px.
+	   48px leaves comfortable room either way. */
+	.slider-arrows-wrapper {
+		display: flex;
+		gap: 48px;
+		flex: none;
+	}
+
+	/* .w-slider-arrow-left/-right also supplied cursor: pointer; restoring that
+	   directly on .slider-arrow now that those classes are gone. */
+	.slider-arrow {
+		cursor: pointer;
+		transition:
+			background-color 500ms ease,
+			color 500ms ease;
+	}
+
+	/* .arrow-line's border now uses currentColor (see the color-contrast fix),
+	   so it needs its own transition to animate in sync with .slider-arrow's
+	   color change above. */
+	.arrow-line {
+		transition: border-color 500ms ease;
+	}
+</style>
+
+<script>
+	const section = document.querySelector('.reviews-section');
+
+	async function initReviewsSwiper() {
+		// swiper/css/navigation is deliberately NOT imported here: its rules only
+		// style Swiper's own auto-generated .swiper-button-prev/-next markup,
+		// which this slider never uses — navigation.prevEl/nextEl below point at
+		// the custom .slider-arrow elements (styled in this file's own <style>
+		// block instead). Importing it anyway used to break the whole slider in
+		// the production build: Vite merges its CSS into the same physical chunk
+		// as swiper/css but leaves a stale reference to a separate chunk that's
+		// never actually emitted, so that import's preload always 404s there —
+		// which throws inside this Promise.all and aborts before `new Swiper()`
+		// ever runs. Dev mode never hits this since Vite serves each CSS import
+		// as its own live module instead of a prebuilt chunk.
+		const [{ Swiper }, { Navigation }] = await Promise.all([
+			import('swiper'),
+			import('swiper/modules'),
+			// @ts-ignore - CSS side-effect import
+			import('swiper/css'),
+		]);
+
+		new Swiper('.review-slider', {
+			modules: [Navigation],
+			effect: 'slide',
+			loop: true,
+			slidesPerView: 1,
+			spaceBetween: 28,
+			navigation: {
+				prevEl: '.slider-arrow.left',
+				nextEl: '.slider-arrow.right',
+			},
+			breakpoints: {
+				992: {
+					slidesPerView: 2,
+				},
+			},
+		});
+	}
+
+	// Pulled the actual interaction straight from the live reference site
+	// rather than continuing to guess — fetched its production JS bundle
+	// and found the real IX2 definition, named
+	// "Slider Arrow Expands" / "Slider Arrow Shrinking". It's plain `width`
+	// animation on both elements (NOT transform/scaleX at all — that was the
+	// wrong technique the last two passes tried): .slider-arrow grows
+	// 50px → 70px, .arrow-line grows 20px → 40px, both 500ms. No
+	// transform-origin or manual anchoring is involved anywhere in the
+	// original — the box just grows via normal box-model rules (left edge
+	// fixed, right edge extends) and .slider-arrow's own
+	// justify-content: center re-centers the icon/tail within the wider box
+	// each frame, which is what produces the "grows toward the tail" look.
+	// Colors are handled by the plain CSS :hover + transition above instead of
+	// duplicating them here in JS.
+	async function initArrowHoverAnimation() {
+		const { gsap } = await import('gsap');
+
+		document.querySelectorAll('.slider-arrow').forEach((arrow) => {
+			const line = arrow.querySelector('.arrow-line');
+			if (!line) return;
+
+			arrow.addEventListener('mouseenter', () => {
+				gsap.to(arrow, { width: 70, duration: 0.5, ease: 'power1.out' });
+				gsap.to(line, { width: 40, duration: 0.5, ease: 'power1.out' });
+			});
+
+			arrow.addEventListener('mouseleave', () => {
+				gsap.to(arrow, { width: 50, duration: 0.5, ease: 'power1.in' });
+				gsap.to(line, { width: 20, duration: 0.5, ease: 'power1.in' });
+			});
+		});
+	}
+
+	if (section) {
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) {
+					initReviewsSwiper();
+					initArrowHoverAnimation();
+					observer.disconnect();
+				}
+			}
+		});
+
+		observer.observe(section);
+	}
+</script>

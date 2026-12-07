@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import interactiveElement1 from '../assets/images/Interactive-element-1_1Interactive element 1.webp';
+import interactiveElement2 from '../assets/images/Interactive-element-2_1Interactive element 2.webp';
+import interactiveElement3 from '../assets/images/Interactive-element-3_1Interactive element 3.webp';
+import { features } from '../data/features.js';
+
+const featureImages = [interactiveElement1, interactiveElement2, interactiveElement3];
+---
+
+<section class="feature-section">
+	<div id="Feature" class="anchor-div"></div>
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="feature-scroll-wrapper">
+			<div class="feature-block-images-wrapper">
+				<Image
+					src={interactiveElement1}
+					loading="lazy"
+					width={600}
+					height={600}
+					alt={`${features[0].heading} screenshot`}
+					layout="constrained"
+					fit="contain"
+					class="interactive-element-1 is-feature-image is-active"
+					data-feature-image="0"
+				/>
+				<div class="interactive-element-2 is-feature-image" data-feature-image="1">
+					<div class="widget">
+						<img
+							width="55"
+							height="55"
+							alt=""
+							src="/images/features-widget-icon.svg"
+							loading="lazy"
+							class="widget-image"
+						/>
+						<div>Interviewing Sofia Miller</div>
+					</div>
+				</div>
+				<Image
+					src={interactiveElement3}
+					loading="lazy"
+					width={600}
+					height={600}
+					alt={`${features[2].heading} screenshot`}
+					layout="constrained"
+					fit="contain"
+					class="interactive-element-3 is-feature-image"
+					data-feature-image="2"
+				/>
+			</div>
+			<div class="feature-block-container">
+				<div class="feature-spacing"></div>
+				{
+					features.map((feature, index) => (
+						<>
+							<div class="feature-block" data-feature-index={index}>
+								<Image
+									src={featureImages[index]}
+									loading="lazy"
+									width={600}
+									height={600}
+									alt={`${feature.heading} screenshot`}
+									layout="constrained"
+									fit="contain"
+									class="feature-block-image"
+								/>
+								<div class="feature-block-text-wrapper">
+									<div class="tag white-font-color">
+										<div class="upper-heading">{feature.tag}</div>
+									</div>
+									<h3 class="h2">{feature.heading}</h3>
+									<div class="feature-block-para">
+										<p class="body-large" set:html={feature.description} />
+									</div>
+								</div>
+							</div>
+							{index < features.length - 1 && (
+								<>
+									<div class="feature-spacing" />
+									<div class="feature-spacing" />
+								</>
+							)}
+						</>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.is-feature-image {
+		opacity: 0;
+		transition: opacity 0.4s ease;
+	}
+
+	.is-feature-image.is-active {
+		opacity: 1;
+	}
+</style>
+
+<script>
+	const wrapper = document.querySelector('.feature-block-images-wrapper');
+	const blocks = document.querySelectorAll('.feature-block[data-feature-index]');
+
+	if (wrapper && blocks.length) {
+		const images = wrapper.querySelectorAll('[data-feature-image]');
+
+		const setActive = (index) => {
+			images.forEach((image) => {
+				image.classList.toggle('is-active', image.getAttribute('data-feature-image') === String(index));
+			});
+		};
+
+		if ('IntersectionObserver' in window) {
+			const observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (entry.isIntersecting) {
+							setActive(entry.target.getAttribute('data-feature-index'));
+						}
+					}
+				},
+				{ rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+			);
+
+			blocks.forEach((block) => observer.observe(block));
+		}
+	}
+</script>

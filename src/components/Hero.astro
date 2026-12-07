@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/images/hero-image.webp';
+import PrimaryButton from './PrimaryButton.astro';
+---
+
+<section id="Home" class="home-hero-section">
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="home-hero-container">
+			<div class="home-hero-text-wrapper">
+				<div class="home-hero-heading">
+					<h1 class="display-h1">
+						All-in-one <span class="yellow-highlighted-text">Payroll</span> and <span class="pink-highlighted-text"
+							>HR</span
+						> System for small team
+					</h1>
+				</div>
+				<div class="home-hero-para-wrapper">
+					<p class="body-large">
+						Helping them establish efficient <span class="heading-font-color">HR operations</span>, manage
+						growing teams, and <span class="heading-font-color">stay compliant.</span>
+					</p>
+					<div class="button-and-cc-details-wrapper">
+						<PrimaryButton href="/signup" text="Start 14-day free trial" />
+						<div class="body-small body-font-color">*No credit card required</div>
+					</div>
+				</div>
+			</div>
+			<div class="home-hero-image-wrapper">
+				<Image
+					src={heroImage}
+					loading="lazy"
+					width={1176}
+					height={674}
+					alt="Screenshot of the Saasdesk payroll and HR management dashboard"
+					layout="constrained"
+					fit="contain"
+					position="south"
+					class="home-hero-image"
+				/>
+			</div>
+		</div>
+	</div>
+</section>

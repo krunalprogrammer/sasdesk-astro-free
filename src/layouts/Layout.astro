@@ -1,0 +1,148 @@
+---
+import { Font } from 'astro:assets';
+import Navbar from '../components/Navbar.astro';
+import '../styles/global.css';
+
+const { title, description } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+		<link href="/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		{description && <meta name="twitter:description" content={description} />}
+
+		<Font cssVariable="--font-sans" preload />
+
+		<link href="/css/normalize.css" rel="stylesheet" />
+		<link href="/css/base.css" rel="stylesheet" />
+		<link href="/css/theme.css" rel="stylesheet" />
+
+		<style>
+			/* .navbar and .nav-container are rendered inside Navbar.astro, not
+			   this file's own template, so Astro's scoped-style attribute never
+			   lands on them — same reason Navbar.astro itself has to reach for
+			   :global() to touch <body>. Without :global() here these rules
+			   would compile but match nothing, which is why the sticky state
+			   had no visible padding/shadow. .navbar sits flush against the top
+			   edge once .header collapses (see the scroll script below) — this
+			   gives it its own breathing room, shadow, and opaque background
+			   once that happens, so page content scrolling underneath doesn't
+			   show through a bare pinned bar. */
+			:global(.navbar) {
+				transition: margin-top 0.3s ease;
+			}
+
+			:global(.navbar.is-sticky) {
+				margin-top: 16px;
+			}
+
+			/* .header (the breathing room this 16px was for) is already
+			   display: none below 767px (theme.css), so on mobile that margin
+			   is just a bare gap above the pinned navbar with nothing under it
+			   to separate from — zero it out so the sticky navbar sits flush
+			   against the top edge. */
+			@media screen and (max-width: 767px) {
+				:global(.navbar.is-sticky) {
+					margin-top: 0;
+				}
+			}
+
+			:global(.navbar.is-sticky .nav-container) {
+				background-color: var(--color--white, #fff);
+				box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+				transition:
+					background-color 0.3s ease,
+					box-shadow 0.3s ease;
+			}
+		</style>
+	</head>
+	<body>
+		<Navbar />
+		<slot />
+
+		<script>
+			// .navbar-wrapper (rendered by Navbar.astro) is already `position: fixed;
+			// inset: 0% 0% auto` in theme.css, with .header and .navbar stacked as
+			// flex-column children inside it. That means .navbar never needed its own
+			// sticky/fixed rule to "stay pinned" — it already lives in the same fixed
+			// layer as .header. Collapsing .header's box (height/margins to 0) just
+			// shrinks the flex item above .navbar, so .navbar naturally slides up flush
+			// to the top with no separate positioning change required. Confirmed no
+			// page content depends on .header's live height either — .home-hero-section
+			// (and siblings) use a fixed padding-top baked into theme.css, not a value
+			// computed from the fixed wrapper's height, so nothing reflows underneath.
+			const header = document.querySelector('.header');
+			const navbar = document.querySelector('.navbar');
+
+			if (header) {
+				let isCollapsed = false;
+				let ticking = false;
+
+				async function initHeaderScroll() {
+					const { gsap } = await import('gsap');
+
+					const collapseHeader = () => {
+						isCollapsed = true;
+						gsap.to(header, {
+							height: 0,
+							marginTop: 0,
+							marginBottom: 0,
+							opacity: 0,
+							duration: 0.3,
+							ease: 'power2.out',
+							overflow: 'hidden',
+						});
+						navbar?.classList.add('is-sticky');
+					};
+
+					const expandHeader = () => {
+						isCollapsed = false;
+						gsap.to(header, {
+							height: 'auto',
+							marginTop: 20,
+							marginBottom: 20,
+							opacity: 1,
+							duration: 0.3,
+							ease: 'power2.out',
+						});
+						navbar?.classList.remove('is-sticky');
+					};
+
+					// Throttled to one check per animation frame (rAF-gated flag) rather
+					// than a fixed setTimeout debounce — keeps the collapse/expand check
+					// cheap on rapid scroll without adding a timer, and only ever fires
+					// gsap.to() on an actual state change (isCollapsed guard), not on
+					// every qualifying scroll event.
+					const onScroll = () => {
+						if (ticking) return;
+						ticking = true;
+						requestAnimationFrame(() => {
+							const scrolled = window.scrollY > 10;
+							if (scrolled && !isCollapsed) {
+								collapseHeader();
+							} else if (!scrolled && isCollapsed) {
+								expandHeader();
+							}
+							ticking = false;
+						});
+					};
+
+					window.addEventListener('scroll', onScroll, { passive: true });
+				}
+
+				initHeaderScroll();
+			}
+		</script>
+	</body>
+</html>

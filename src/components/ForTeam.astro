@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import { forTeamCards } from '../data/for-team.js';
+import PrimaryButton from './PrimaryButton.astro';
+
+const columns = [
+	[forTeamCards[0], '45', forTeamCards[1], '30'],
+	['30', forTeamCards[2], '45', forTeamCards[3]],
+];
+---
+
+<section class="for-team-section">
+	<div class="w-layout-blockcontainer main-container w-container">
+		<div class="for-team-container">
+			<div class="for-team-text-wrapper">
+				<h6 class="cta">
+					All-in-one <span class="yellow-highlighted-text">Payroll</span> and <span class="pink-highlighted-text"
+						>HR</span
+					> System for small team
+				</h6>
+				<div class="button-and-cc-details-wrapper">
+					<PrimaryButton href="/signup" text="Start 14-day free trial" />
+					<div class="body-small body-font-color">*No credit card required</div>
+				</div>
+			</div>
+			<div class="for-team-image-blocks-wrapper">
+				{
+					columns.map((column) => (
+						<div class="for-team-image-blocks-column">
+							{column.map((slot) =>
+								typeof slot === 'string' ? (
+									<div class={`_${slot}px-spacing`} />
+								) : (
+									<div class="for-team-image-block">
+										<div class={`for-team-image-block-bg ${slot.bgColorClass}`} />
+										{slot.image ? (
+											<Image
+												src={slot.image}
+												loading="lazy"
+												width={223}
+												height={258}
+												fit="fill"
+												alt={`${slot.role} using Saasdesk`}
+												class="team-member-image"
+											/>
+										) : (
+											<img
+												src={slot.imageUrl}
+												loading="lazy"
+												width="222.72886657714844"
+												height="258.2077941894531"
+												alt={`${slot.role} icon`}
+												class="team-member-image"
+											/>
+										)}
+										<div class="team-card-role">
+											<div>{slot.role}</div>
+										</div>
+									</div>
+								),
+							)}
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

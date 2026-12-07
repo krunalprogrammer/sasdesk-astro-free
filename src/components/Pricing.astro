@@ -1,0 +1,209 @@
+---
+import checkIcon from '../assets/images/check.svg';
+import { pricingPlans } from '../data/pricing.js';
+---
+
+<section class="pricing-section">
+	<div id="Pricing" class="anchor-div"></div>
+	<div class="pricing-container">
+		<h3 class="section-title-h2">Plans and Pricing</h3>
+		<div class="pricing-tab-wrapper">
+			<div class="tab-switch">
+				<div class="switch-circle"></div>
+			</div>
+			<div data-current="Monthly" data-easing="ease" data-duration-in="300" data-duration-out="100" class="pricing-tabs w-tabs">
+				<div class="pricing-tab-menu w-tab-menu">
+					<a data-w-tab="Monthly" class="pricing-tab-left-link w-inline-block w-tab-link w--current">
+						<div class="body-medium">Monthly</div>
+						<div class="pricing-tab-link-spacing"></div>
+					</a>
+					<a data-w-tab="Yearly" class="pricing-tab-right-link w-inline-block w-tab-link">
+						<div class="pricing-tab-link-spacing"></div>
+						<div class="body-medium">Yearly</div>
+						<div class="saving-percentages-wrapper">
+							<div>Save 30%</div>
+						</div>
+					</a>
+				</div>
+				<div class="pricing-tab-content w-tab-content">
+					<div data-w-tab="Monthly" class="pricing-tab-panel w-tab-pane w--tab-active">
+						<div class="pricing-columns-wrapper">
+							{
+								pricingPlans.map((plan, index) => (
+									<div
+										class:list={[
+											'pricing-column',
+											{ 'without-border': index === pricingPlans.length - 1 },
+										]}
+									>
+										<div class="pricing-row">
+											<div class="h4">{plan.name}</div>
+											<div class:list={['per-month-pricing-wrapper', plan.badgeColorClass]}>
+												<div class="body-small">{plan.price}</div>
+											</div>
+											<a href="#" class="secondary-button equal-padding w-button">
+												Signup Now
+											</a>
+										</div>
+										<div class="pricing-points-wrappper">
+											{plan.points.map((point) => (
+												<div class="point-wrappper">
+													<img src={checkIcon.src} loading="lazy" alt="check " class="check-icon" />
+													<div>{point}</div>
+												</div>
+											))}
+										</div>
+									</div>
+								))
+							}
+						</div>
+					</div>
+					<div data-w-tab="Yearly" class="pricing-tab-panel w-tab-pane">
+						<div class="pricing-columns-wrapper">
+							{
+								pricingPlans.map((plan, index) => (
+									<>
+										<div class="pricing-column">
+											<div class="pricing-row">
+												<div class="h4">{plan.name}</div>
+												<div class:list={['per-month-pricing-wrapper', plan.badgeColorClass]}>
+													<div class="body-small">{plan.yearlyPrice}</div>
+												</div>
+												<a href="#" class="secondary-button equal-padding w-button">
+													Signup Now
+												</a>
+											</div>
+											<div class="pricing-points-wrappper">
+												{plan.points.map((point) => (
+													<div class="point-wrappper">
+														<img src={checkIcon.src} loading="lazy" alt="check " class="check-icon" />
+														<div>{point}</div>
+													</div>
+												))}
+											</div>
+										</div>
+										{index < pricingPlans.length - 1 && <div class="pricing-divider" />}
+									</>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* No rule anywhere in the original exported CSS ties .switch-circle's position to
+	   any state class — it was purely decorative/static. Its final resting
+	   position (left vs. right) is still driven by this class via flexbox's
+	   margin-left: auto trick; the *motion* between those two positions is now
+	   handled entirely by GSAP in the script below (a plain CSS transition
+	   can't smoothly animate to/from margin-left: auto), so no transition
+	   property is declared here. */
+	.tab-switch.is-yearly .switch-circle {
+		margin-left: auto;
+	}
+</style>
+
+<script>
+	// Monthly/Yearly pricing toggle — GSAP-animated crossfade + switch-circle
+	// slide. Kept separate from src/scripts/tabs.js's generic initTabs() (used
+	// by Benefits.astro/FAQs.astro for their instant class-toggle tabs) since
+	// this is the one tab group in the project animated with GSAP — folding
+	// that into the shared utility would complicate it for every other caller
+	// that doesn't need it.
+	import { gsap } from 'gsap';
+
+	const tabSwitch = document.querySelector('.tab-switch');
+	const switchCircle = document.querySelector('.switch-circle');
+	const triggers = document.querySelectorAll('.pricing-tab-menu a');
+	const panes = document.querySelectorAll('.pricing-tab-panel');
+
+	const CROSSFADE_DURATION = 0.25;
+
+	const getPane = (tab) => document.querySelector(`.pricing-tab-panel[data-w-tab="${tab}"]`);
+
+	let currentTab = document.querySelector('.pricing-tab-menu a.w--current')?.getAttribute('data-w-tab') ?? 'Monthly';
+	let outTween = null;
+	let inTween = null;
+
+	// Slides the switch-circle to match the active tab using the FLIP
+	// technique: toggle the class that drives its real CSS position (still
+	// margin-left: auto via flexbox), measure the jump that just caused,
+	// counter it with an instant transform, then animate that transform back
+	// to 0. Reads whatever position CSS actually puts the circle at instead of
+	// hardcoding the track's width/padding here, so it keeps working if that
+	// CSS ever changes. Spans the full 0.5s of the panel crossfade (both the
+	// out- and in-phase) so the slide and the crossfade finish together.
+	function slideSwitchCircle(isYearly) {
+		if (!tabSwitch || !switchCircle) return;
+
+		const before = switchCircle.getBoundingClientRect();
+		tabSwitch.classList.toggle('is-yearly', isYearly);
+		const after = switchCircle.getBoundingClientRect();
+
+		gsap.fromTo(
+			switchCircle,
+			{ x: before.left - after.left },
+			{ x: 0, duration: CROSSFADE_DURATION * 2, ease: 'power2.inOut', overwrite: true },
+		);
+	}
+
+	// Crossfades from the current panel to `targetTab`'s panel: fades the old
+	// one out first, and only once that tween actually finishes (onComplete,
+	// not a fixed setTimeout, so it can't fire early or late relative to the
+	// real animation) does it hide the old panel and fade the new one in from
+	// opacity 0. `outTween`/`inTween` are killed at the start of every call so
+	// a fast repeat click can't leave two crossfades running over each other —
+	// whichever tween was mid-flight just gets smoothly re-targeted from its
+	// current live value instead of restarting from a stale position.
+	function switchToTab(targetTab) {
+		if (targetTab === currentTab) return;
+
+		const outgoingPane = getPane(currentTab);
+		const incomingPane = getPane(targetTab);
+		if (!incomingPane) return;
+
+		currentTab = targetTab;
+
+		triggers.forEach((trigger) => {
+			trigger.classList.toggle('w--current', trigger.getAttribute('data-w-tab') === targetTab);
+		});
+
+		outTween?.kill();
+		inTween?.kill();
+
+		const showIncoming = () => {
+			panes.forEach((pane) => pane.classList.toggle('w--tab-active', pane === incomingPane));
+			inTween = gsap.fromTo(
+				incomingPane,
+				{ opacity: 0, y: -10 },
+				{ opacity: 1, y: 0, duration: CROSSFADE_DURATION, ease: 'power2.out', overwrite: true },
+			);
+		};
+
+		if (outgoingPane && outgoingPane.classList.contains('w--tab-active')) {
+			outTween = gsap.to(outgoingPane, {
+				opacity: 0,
+				y: 10,
+				duration: CROSSFADE_DURATION,
+				ease: 'power2.in',
+				overwrite: true,
+				onComplete: showIncoming,
+			});
+		} else {
+			showIncoming();
+		}
+
+		slideSwitchCircle(targetTab === 'Yearly');
+	}
+
+	triggers.forEach((trigger) => {
+		trigger.addEventListener('click', (event) => {
+			event.preventDefault();
+			switchToTab(trigger.getAttribute('data-w-tab'));
+		});
+	});
+</script>
